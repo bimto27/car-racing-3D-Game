@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://blpbhfo4drbd0"]
+
+[ext_resource type="PackedScene" uid="uid://btdl8f1c0imh1" path="res://vehicle_body_3d.tscn" id="2_rwgxs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gv5m4"]
+size = Vector3(50, 0.5, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nnsk1"]
+albedo_color = Color(0.20152658, 0.20152658, 0.20152658, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f3sb7"]
+lightmap_size_hint = Vector2i(504, 261)
+material = SubResource("StandardMaterial3D_nnsk1")
+size = Vector3(50, 0.5, 50)
+
+[node name="world" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_gv5m4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5356984, 0)
+layers = 671
+mesh = SubResource("BoxMesh_f3sb7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.15991569, 0.9871307, 0, -0.9871307, -0.15991569, 0, 25.050114, 12.72137)
+
+[node name="VehicleBody3D" parent="." instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7698121, 0)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.99967134, -0.025636077, 0, 0.025636077, 0.99967134, 0, 0, 0, 1, 9.233072, 13.012594, 30.268705)
